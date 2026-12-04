@@ -46,7 +46,7 @@ func initTests(t *testing.T) {
 	engine, stop, err := core.CreateCryptoEngine(ctx, cfg.EngineAdress, insecure.NewCredentials())
 
 	if err != nil {
-		log.Fatalf("error connecting crypto engine", err)
+		log.Fatalf("error connecting crypto engine: %v", err)
 	}
 
 	defer stop()
