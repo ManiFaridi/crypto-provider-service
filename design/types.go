@@ -218,15 +218,17 @@ var CreateCredentialRequest = Type("CreateCredentialRequest", func() {
 		Example("urn:3333:ddd")
 		Default("StatusList2021")
 	})
+	Field(18, "issuanceDate", String, "Optional RFC3339 start of credential validity.")
+	Field(19, "expirationDate", String, "Optional RFC3339 end of validity, after issuanceDate and the current time.")
 	Required("namespace", "key", "credentialSubject", "x-origin", "x-tenantid")
 })
 
 var VerifyCredentialRequest = Type("VerifyCredentialRequest", func() {
 	Field(1, "credential", Bytes, "Verifiable Credential in JSON format.")
 	Field(2, "x-format", String, "format", func() {
-		Example("ldp_vc or dc+sd-jwt")
+		Example("ldp_vc or dc+sd-jwt or statuslist+jwt")
 		Default("ldp_vc")
-		Enum("ldp_vc", "dc+sd-jwt")
+		Enum("ldp_vc", "dc+sd-jwt", "statuslist+jwt")
 	})
 	Field(3, "x-namespace", String, "Namespace for status check")
 	Field(4, "x-group", String, "Group for status check")

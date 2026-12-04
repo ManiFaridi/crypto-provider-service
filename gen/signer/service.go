@@ -106,6 +106,10 @@ type CreateCredentialRequest struct {
 	Holder *string
 	// Statuslist. Ignored when status=false
 	Statuslisttype string
+	// Optional RFC3339 start of credential validity.
+	IssuanceDate *string
+	// Optional RFC3339 end of validity, after issuanceDate and the current time.
+	ExpirationDate *string
 }
 
 // CreatePresentationRequest is the payload type of the signer service

@@ -130,6 +130,10 @@ type CreateCredentialRequestBody struct {
 	Holder *string `form:"holder,omitempty" json:"holder,omitempty" xml:"holder,omitempty"`
 	// Statuslist. Ignored when status=false
 	Statuslisttype string `form:"statuslisttype" json:"statuslisttype" xml:"statuslisttype"`
+	// Optional RFC3339 start of credential validity.
+	IssuanceDate *string `form:"issuanceDate,omitempty" json:"issuanceDate,omitempty" xml:"issuanceDate,omitempty"`
+	// Optional RFC3339 end of validity, after issuanceDate and the current time.
+	ExpirationDate *string `form:"expirationDate,omitempty" json:"expirationDate,omitempty" xml:"expirationDate,omitempty"`
 }
 
 // CreatePresentationRequestBody is the type of the "signer" service
@@ -573,6 +577,8 @@ func NewCreateCredentialRequestBody(p *signer.CreateCredentialRequest) *CreateCr
 		SignatureType:     p.SignatureType,
 		Holder:            p.Holder,
 		Statuslisttype:    p.Statuslisttype,
+		IssuanceDate:      p.IssuanceDate,
+		ExpirationDate:    p.ExpirationDate,
 	}
 	if p.Context != nil {
 		body.Context = make([]string, len(p.Context))

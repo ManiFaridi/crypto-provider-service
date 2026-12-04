@@ -21,9 +21,9 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/HealthResponse'
                             example:
-                                service: Ut occaecati repellat.
-                                status: Non amet.
-                                version: Nihil iste debitis.
+                                service: Et nulla illo totam optio quia ab.
+                                status: Quibusdam nemo ut iusto ut fugit.
+                                version: Asperiores vitae rem.
     /readiness:
         get:
             tags:
@@ -38,9 +38,9 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/HealthResponse'
                             example:
-                                service: Sapiente dolorem qui possimus qui labore veritatis.
-                                status: Fuga officia excepturi velit aut.
-                                version: Natus quos ut corrupti.
+                                service: Quaerat odit optio.
+                                status: Mollitia architecto rem beatae mollitia.
+                                version: Id tempora aut.
     /v1/credential:
         post:
             tags:
@@ -93,9 +93,11 @@ paths:
                                 hello: world
                             disclosureFrame:
                                 - email
+                            expirationDate: Molestiae eveniet vero est aliquam.
                             format: ldp_vc or dc+sd-jwt
                             group: Group
                             holder: urn:3333:ddd
+                            issuanceDate: Velit sit exercitationem et eligendi incidunt.
                             issuer: did:web:example.com
                             key: key1
                             namespace: transit
@@ -112,8 +114,8 @@ paths:
                     content:
                         application/json:
                             schema:
-                                example: Explicabo laborum temporibus rerum aut provident nihil.
-                            example: At voluptas.
+                                example: Qui ea eum enim numquam tempora.
+                            example: Nisi expedita.
     /v1/credential/proof:
         post:
             tags:
@@ -149,7 +151,7 @@ paths:
                             namespace: transit
                             nonce: 3483492392vvv-fff
                             signatureType: ed25519signature2020
-                            status: false
+                            status: true
                             statuslisttype: urn:3333:ddd
                             x-did: https://test
                             x-groupid: group1
@@ -161,8 +163,8 @@ paths:
                     content:
                         application/json:
                             schema:
-                                example: Ad earum.
-                            example: Quia natus.
+                                example: Quo inventore enim est rem modi est.
+                            example: Eaque impedit non numquam sed accusamus.
     /v1/credential/verify:
         post:
             tags:
@@ -179,11 +181,12 @@ paths:
                     type: string
                     description: format
                     default: ldp_vc
-                    example: ldp_vc or dc+sd-jwt
+                    example: ldp_vc or dc+sd-jwt or statuslist+jwt
                     enum:
                         - ldp_vc
                         - dc+sd-jwt
-                  example: ldp_vc or dc+sd-jwt
+                        - statuslist+jwt
+                  example: ldp_vc or dc+sd-jwt or statuslist+jwt
             requestBody:
                 required: true
                 content:
@@ -192,47 +195,52 @@ paths:
                             $ref: '#/components/schemas/VerifyCredentialRequest2'
                         example:
                             credential:
-                                - 65
-                                - 99
-                                - 99
-                                - 117
-                                - 115
-                                - 97
-                                - 109
-                                - 117
-                                - 115
-                                - 32
+                                - 82
                                 - 101
-                                - 120
+                                - 114
+                                - 117
+                                - 109
                                 - 32
-                                - 110
-                                - 105
-                                - 104
-                                - 105
-                                - 108
-                                - 32
-                                - 105
-                                - 110
                                 - 118
                                 - 101
-                                - 110
-                                - 116
-                                - 111
                                 - 114
-                                - 101
-                                - 32
-                                - 101
+                                - 105
+                                - 116
                                 - 97
+                                - 116
+                                - 105
+                                - 115
+                                - 32
+                                - 100
+                                - 101
+                                - 108
+                                - 101
+                                - 99
+                                - 116
+                                - 117
+                                - 115
                                 - 32
                                 - 113
                                 - 117
                                 - 105
+                                - 115
+                                - 32
+                                - 114
+                                - 101
+                                - 99
+                                - 117
+                                - 115
+                                - 97
+                                - 110
+                                - 100
+                                - 97
+                                - 101
                                 - 46
                             disclosureFrame:
                                 - email
-                            x-group: Sunt incidunt et repellat cum sit quibusdam.
+                            x-group: Ducimus eum facere enim accusantium.
                             x-groupid: group1
-                            x-namespace: Sapiente error nostrum.
+                            x-namespace: Est quos possimus sed sit voluptates nihil.
                             x-tenantid: demotenant
             responses:
                 "200":
@@ -242,7 +250,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/VerifyResult'
                             example:
-                                disclosedCredential: Quis fugiat qui quia et.
+                                disclosedCredential: Laudantium rerum neque aut.
                                 valid: true
     /v1/did/configuration:
         get:
@@ -260,8 +268,8 @@ paths:
                   schema:
                     type: string
                     description: Namespace.
-                    example: Totam nam consequatur ea nobis est.
-                  example: Deleniti debitis sunt sunt at aut adipisci.
+                    example: Harum corporis dolorem hic eum consectetur.
+                  example: In quis qui voluptas ut reiciendis.
                 - name: x-group
                   in: header
                   description: Group.
@@ -280,8 +288,8 @@ paths:
                   schema:
                     type: string
                     description: origin for the configuration.
-                    example: Quam quae.
-                  example: Dolores voluptas itaque omnis.
+                    example: Quos dolorum maxime adipisci totam.
+                  example: Alias doloremque explicabo sit.
                 - name: x-did
                   in: header
                   description: did for the Configuration
@@ -289,8 +297,8 @@ paths:
                   schema:
                     type: string
                     description: did for the Configuration
-                    example: Asperiores saepe.
-                  example: Dignissimos amet qui quod minus.
+                    example: Et in soluta.
+                  example: Delectus et.
                 - name: x-nonce
                   in: header
                   description: Proof challenge
@@ -316,8 +324,8 @@ paths:
                     content:
                         application/json:
                             schema:
-                                example: Assumenda consequatur sapiente optio laudantium.
-                            example: Rerum sequi.
+                                example: Dolor sunt deserunt dolor dignissimos.
+                            example: Et amet alias hic at.
     /v1/did/document:
         get:
             tags:
@@ -333,8 +341,8 @@ paths:
                     type: string
                     description: Namespace.
                     default: transit
-                    example: Enim numquam tempora asperiores quis occaecati rerum.
-                  example: Quo laborum et animi exercitationem.
+                    example: Consequatur sint excepturi et cumque delectus.
+                  example: Dicta labore voluptas dicta sed voluptas est.
                 - name: x-group
                   in: header
                   description: Group.
@@ -379,22 +387,26 @@ paths:
                                     - did:web:example.com#key1
                                 context:
                                     - https://www.w3.org/ns/did/v1
-                                controller: Rerum ratione voluptatibus asperiores rem tempora.
-                                id: Ut error perspiciatis velit repudiandae voluptatem.
+                                controller: Occaecati reprehenderit neque labore quia.
+                                id: Aut illum minus quasi sequi molestiae assumenda.
                                 service:
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
                                 verificationMethod:
+                                    - controller: did:web:example.com
+                                      id: key1
+                                      publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                                      type: JsonWebKey2020
                                     - controller: did:web:example.com
                                       id: key1
                                       publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -416,22 +428,27 @@ paths:
                                     - did:web:example.com#key1
                                 context:
                                     - https://www.w3.org/ns/did/v1
-                                controller: Aperiam odit illo natus.
-                                id: Nam accusamus ea dolorem tenetur.
+                                controller: Deleniti laudantium exercitationem tenetur iusto eos quidem.
+                                id: Tempora voluptatem error molestiae.
                                 service:
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
                                 verificationMethod:
+                                    - controller: did:web:example.com
+                                      id: key1
+                                      publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                                      type: JsonWebKey2020
+                                    - controller: did:web:example.com
+                                      id: key1
+                                      publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                                      type: JsonWebKey2020
                                     - controller: did:web:example.com
                                       id: key1
                                       publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -453,22 +470,20 @@ paths:
                                     - did:web:example.com#key1
                                 context:
                                     - https://www.w3.org/ns/did/v1
-                                controller: Quia deserunt quidem et.
-                                id: Consequuntur tempore occaecati doloremque.
+                                controller: Qui odit.
+                                id: Consequatur sed in.
                                 service:
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
-                                    - id: Sint laudantium rerum neque.
-                                      serviceEndpoint: Qui rerum.
-                                      type: Suscipit expedita quos eligendi.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
+                                    - id: Unde quae accusantium similique beatae nihil molestias.
+                                      serviceEndpoint: Reiciendis aut nobis qui debitis enim quaerat.
+                                      type: Neque voluptates dolores.
                                 verificationMethod:
+                                    - controller: did:web:example.com
+                                      id: key1
+                                      publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                                      type: JsonWebKey2020
                                     - controller: did:web:example.com
                                       id: key1
                                       publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -496,8 +511,8 @@ paths:
                   schema:
                     type: string
                     description: Namespace.
-                    example: Nihil quidem in debitis consequatur.
-                  example: Qui ut aut facilis sed quaerat doloremque.
+                    example: Nesciunt dolorem distinctio blanditiis molestias est.
+                  example: Velit tempora cumque quaerat sit.
                 - name: x-group
                   in: header
                   description: Group.
@@ -527,12 +542,10 @@ paths:
                                 $ref: '#/components/schemas/DidListResponse'
                             example:
                                 list:
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
                 "404":
                     description: Not Found response.
                     content:
@@ -541,12 +554,14 @@ paths:
                                 $ref: '#/components/schemas/DidListResponse'
                             example:
                                 list:
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
                 "500":
                     description: Internal Server Error response.
                     content:
@@ -555,12 +570,10 @@ paths:
                                 $ref: '#/components/schemas/DidListResponse'
                             example:
                                 list:
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
-                                    - did: Et non.
-                                      name: Molestias aperiam.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
+                                    - did: Laudantium nulla quod ab adipisci odio.
+                                      name: Unde provident explicabo numquam culpa eum porro.
     /v1/jwk/{namespace}/{key}:
         get:
             tags:
@@ -603,24 +616,24 @@ paths:
                         application/json:
                             schema:
                                 description: Public key encoded as JSON Web Key.
-                                example: Harum amet.
-                            example: Consequatur aut iusto est.
+                                example: Quis qui illum sit et.
+                            example: Accusamus quis explicabo.
                 "404":
                     description: Not Found response.
                     content:
                         application/json:
                             schema:
                                 description: Public key encoded as JSON Web Key.
-                                example: Aut minima consequuntur voluptatem ea molestias doloribus.
-                            example: Cumque delectus.
+                                example: Labore culpa alias.
+                            example: Illum quas vero.
                 "500":
                     description: Internal Server Error response.
                     content:
                         application/json:
                             schema:
                                 description: Public key encoded as JSON Web Key.
-                                example: Exercitationem fugiat doloremque dicta.
-                            example: Voluptatem nihil neque quia animi.
+                                example: Ut debitis.
+                            example: Perspiciatis quo nihil nisi.
     /v1/jwks:
         get:
             tags:
@@ -636,8 +649,8 @@ paths:
                   schema:
                     type: string
                     description: Namespace.
-                    example: Sit amet libero accusamus ut a ea.
-                  example: Quas et distinctio laboriosam a non laborum.
+                    example: Aut ipsa.
+                  example: Eius maiores voluptas corporis.
                 - name: x-group
                   in: header
                   description: Group.
@@ -645,8 +658,8 @@ paths:
                   schema:
                     type: string
                     description: Group.
-                    example: Sint nihil cum praesentium.
-                  example: Expedita quibusdam occaecati.
+                    example: Maiores iste.
+                  example: Sit molestiae quo tempora.
                 - name: x-engine
                   in: header
                   description: Engine which shall be used. Eg transit or transit;kv or kv
@@ -666,9 +679,10 @@ paths:
                                 $ref: '#/components/schemas/JwksResponse'
                             example:
                                 keys:
-                                    - Labore quia rem.
-                                    - Eum hic autem in.
-                                    - Magnam unde provident explicabo numquam culpa eum.
+                                    - Non est fugiat et.
+                                    - Vel consequatur veritatis ab molestiae minus et.
+                                    - Ullam quidem vitae qui est et.
+                                    - Voluptatum saepe itaque ratione accusamus laborum.
                 "404":
                     description: Not Found response.
                     content:
@@ -677,9 +691,10 @@ paths:
                                 $ref: '#/components/schemas/JwksResponse'
                             example:
                                 keys:
-                                    - Maiores officiis magni cum sunt.
-                                    - Quibusdam sunt.
-                                    - Tempora dolores aliquid porro iste totam.
+                                    - Eaque dolorum.
+                                    - Qui consequatur et.
+                                    - Pariatur numquam porro facilis et.
+                                    - Ut ea reiciendis vel nihil.
                 "500":
                     description: Internal Server Error response.
                     content:
@@ -688,10 +703,9 @@ paths:
                                 $ref: '#/components/schemas/JwksResponse'
                             example:
                                 keys:
-                                    - Non est fugiat et.
-                                    - Vel consequatur veritatis ab molestiae minus et.
-                                    - Ullam quidem vitae qui est et.
-                                    - Voluptatum saepe itaque ratione accusamus laborum.
+                                    - Ea saepe quidem dolores fugiat aliquam.
+                                    - Voluptatem maxime dolor et sed fugit.
+                                    - Voluptatem aut quisquam.
     /v1/namespaces:
         get:
             tags:
@@ -708,15 +722,16 @@ paths:
                                 type: array
                                 items:
                                     type: string
-                                    example: Expedita blanditiis dolores.
+                                    example: Provident quo quo voluptates provident.
                                 description: List of available keys namespaces.
                                 example:
-                                    - Sit sed.
-                                    - Beatae ab architecto quos.
+                                    - Aut accusamus nihil aperiam velit doloremque ratione.
+                                    - Molestiae qui incidunt excepturi vel aliquid.
+                                    - Esse quam soluta.
                             example:
-                                - Ut porro.
-                                - Voluptas expedita repellat iusto quis.
-                                - Illum sit et libero labore culpa.
+                                - Repellat fugiat minus est velit dolor.
+                                - Dicta numquam quia quibusdam atque.
+                                - Rerum soluta.
     /v1/namespaces/{namespace}/keys:
         get:
             tags:
@@ -753,18 +768,16 @@ paths:
                                 type: array
                                 items:
                                     type: string
-                                    example: Iure illo libero recusandae vel ipsum.
+                                    example: Vitae voluptatibus quos in nulla nemo voluptas.
                                 description: Array of key names in a given namespace.
                                 example:
-                                    - Minima temporibus nobis.
-                                    - Unde magni quis.
-                                    - Corrupti fugiat.
-                                    - Qui sit numquam a eos molestiae totam.
+                                    - Unde non veritatis perferendis dolorem eligendi recusandae.
+                                    - Maiores earum perspiciatis et voluptas veritatis assumenda.
+                                    - Sapiente optio laudantium nihil minima ut.
+                                    - Dicta voluptas expedita.
                             example:
-                                - Ut debitis.
-                                - Quo inventore enim est rem modi est.
-                                - Ex distinctio quod porro dolorum.
-                                - Esse quae explicabo odio vero neque officiis.
+                                - Et quia ullam odit sunt.
+                                - Et harum quam non.
     /v1/presentation:
         post:
             tags:
@@ -797,8 +810,8 @@ paths:
                     content:
                         application/json:
                             schema:
-                                example: Minus sequi aperiam consequuntur tempora et.
-                            example: Culpa omnis exercitationem qui ea.
+                                example: Quis occaecati rerum et quo laborum.
+                            example: Molestias tempore.
     /v1/presentation/proof:
         post:
             tags:
@@ -818,11 +831,11 @@ paths:
                                 - email
                             format: ldp_vc or dc+sd-jwt
                             group: Group
-                            issuer: Sit explicabo possimus ea accusantium.
+                            issuer: Accusamus ex nihil inventore ea qui.
                             key: key1
                             namespace: transit
                             nonce: 3483492392vvv-fff
-                            presentation: Ut velit.
+                            presentation: Sapiente error nostrum.
                             signatureType: ed25519signature2020
             responses:
                 "200":
@@ -830,8 +843,8 @@ paths:
                     content:
                         application/json:
                             schema:
-                                example: Magni excepturi rerum.
-                            example: Et praesentium veritatis.
+                                example: Ex distinctio quod porro dolorum.
+                            example: Sapiente repudiandae soluta.
     /v1/presentation/verify:
         post:
             tags:
@@ -860,32 +873,24 @@ paths:
                         schema:
                             $ref: '#/components/schemas/VerifyPresentationRequest2'
                         example:
-                            aud: Molestiae eveniet vero est aliquam.
+                            aud: Rerum esse ut error.
                             disclosureFrame:
                                 - email
-                            nonce: Totam quam.
+                            nonce: Velit repudiandae voluptatem modi rerum.
                             presentation:
-                                - 83
-                                - 105
-                                - 116
-                                - 32
-                                - 101
+                                - 69
                                 - 120
+                                - 112
                                 - 101
-                                - 114
-                                - 99
+                                - 100
                                 - 105
                                 - 116
                                 - 97
-                                - 116
-                                - 105
-                                - 111
-                                - 110
-                                - 101
-                                - 109
                                 - 32
-                                - 101
-                                - 116
+                                - 113
+                                - 117
+                                - 111
+                                - 115
                                 - 32
                                 - 101
                                 - 108
@@ -897,13 +902,7 @@ paths:
                                 - 105
                                 - 32
                                 - 105
-                                - 110
-                                - 99
-                                - 105
                                 - 100
-                                - 117
-                                - 110
-                                - 116
                                 - 46
             responses:
                 "200":
@@ -913,7 +912,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/VerifyResult'
                             example:
-                                disclosedCredential: Consectetur et repellat illum repudiandae aut.
+                                disclosedCredential: Asperiores rem tempora.
                                 valid: false
     /v1/sign:
         post:
@@ -929,10 +928,10 @@ paths:
                         schema:
                             $ref: '#/components/schemas/SignRequest'
                         example:
-                            data: Rerum veritatis delectus quis recusandae.
+                            data: Est asperiores velit eum perferendis.
                             group: Group
-                            key: Ratione earum debitis.
-                            namespace: Hic aut voluptatem.
+                            key: Ut similique molestias aperiam quia et.
+                            namespace: Non aut inventore necessitatibus unde.
             responses:
                 "200":
                     description: OK response.
@@ -941,7 +940,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/SignResult'
                             example:
-                                signature: Est quos possimus sed sit voluptates nihil.
+                                signature: Rerum quaerat sit.
                 "404":
                     description: Not Found response.
                     content:
@@ -949,7 +948,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/SignResult'
                             example:
-                                signature: Sunt laudantium nulla.
+                                signature: Tempora voluptatibus aperiam eius velit.
                 "500":
                     description: Internal Server Error response.
                     content:
@@ -957,7 +956,7 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/SignResult'
                             example:
-                                signature: Ab adipisci odio.
+                                signature: Dolores libero.
     /v1/verification-methods/{namespace}/{did}:
         get:
             tags:
@@ -1017,6 +1016,10 @@ paths:
                                       publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
                                       type: JsonWebKey2020
                             example:
+                                - controller: did:web:example.com
+                                  id: key1
+                                  publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                                  type: JsonWebKey2020
                                 - controller: did:web:example.com
                                   id: key1
                                   publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -1094,7 +1097,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Molestiae quia.
+                        example: Quibusdam quia et.
                     description: Additional JSONLD contexts to be specified in the VC.
                     example:
                         - https://w3id.org/security/suites/jws-2020/v1
@@ -1107,10 +1110,14 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Non vitae veniam totam.
+                        example: Sint mollitia.
                     description: Disclosed Attributes
                     example:
                         - email
+                expirationDate:
+                    type: string
+                    description: Optional RFC3339 end of validity, after issuanceDate and the current time.
+                    example: Reiciendis sunt accusamus hic.
                 format:
                     type: string
                     description: identifies the format of the credential.
@@ -1128,6 +1135,10 @@ components:
                     type: string
                     description: Holder Binding
                     example: urn:3333:ddd
+                issuanceDate:
+                    type: string
+                    description: Optional RFC3339 start of credential validity.
+                    example: Quas magnam dolorem quia.
                 issuer:
                     type: string
                     description: Issuer DID of the Verifiable Credential.
@@ -1165,7 +1176,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Inventore sed maiores voluptatem possimus natus nostrum.
+                        example: Voluptatem neque aut repudiandae praesentium eligendi repellat.
                     description: Type(s) of the credential. Just first one for sd-jwt used.
                     example:
                         - VerifiableCredential
@@ -1191,9 +1202,11 @@ components:
                     hello: world
                 disclosureFrame:
                     - email
+                expirationDate: Facilis numquam adipisci et laudantium.
                 format: ldp_vc or dc+sd-jwt
                 group: Group
                 holder: urn:3333:ddd
+                issuanceDate: Animi non quidem eum veniam.
                 issuer: did:web:example.com
                 key: key1
                 namespace: transit
@@ -1220,7 +1233,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Voluptates sed voluptatum saepe quibusdam ut necessitatibus.
+                        example: Esse quae explicabo odio vero neque officiis.
                     description: Additional JSONLD contexts to be specified in the VC.
                     example:
                         - https://w3id.org/security/suites/jws-2020/v1
@@ -1233,10 +1246,14 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Et doloribus voluptas delectus voluptatem in.
+                        example: Est rem.
                     description: Disclosed Attributes
                     example:
                         - email
+                expirationDate:
+                    type: string
+                    description: Optional RFC3339 end of validity, after issuanceDate and the current time.
+                    example: Animi qui quia natus laudantium et.
                 format:
                     type: string
                     description: identifies the format of the credential.
@@ -1254,6 +1271,10 @@ components:
                     type: string
                     description: Holder Binding
                     example: urn:3333:ddd
+                issuanceDate:
+                    type: string
+                    description: Optional RFC3339 start of credential validity.
+                    example: Delectus cumque voluptatem nihil neque.
                 issuer:
                     type: string
                     description: Issuer DID of the Verifiable Credential.
@@ -1291,7 +1312,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Architecto cupiditate voluptas ea.
+                        example: In consequatur aut.
                     description: Type(s) of the credential. Just first one for sd-jwt used.
                     example:
                         - VerifiableCredential
@@ -1304,9 +1325,11 @@ components:
                     hello: world
                 disclosureFrame:
                     - email
+                expirationDate: Voluptas alias culpa omnis.
                 format: ldp_vc or dc+sd-jwt
                 group: Group
                 holder: urn:3333:ddd
+                issuanceDate: Veritatis cum.
                 issuer: did:web:example.com
                 key: key1
                 namespace: transit
@@ -1328,7 +1351,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Quia libero error.
+                        example: Voluptatem culpa exercitationem molestias id.
                     description: Additional JSONLD contexts to be specified in the VP.
                     example:
                         - https://w3id.org/security/suites/jws-2020/v1
@@ -1336,7 +1359,7 @@ components:
                 data:
                     type: array
                     items:
-                        example: Hic necessitatibus sequi.
+                        example: Similique saepe omnis atque.
                     description: Raw JSON to be included inside the VP as Verifiable Credential.
                     example:
                         - hello: world
@@ -1408,7 +1431,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Cupiditate sunt ipsam sed.
+                        example: Sed sed architecto voluptate aliquam voluptas.
                     description: Disclosed Attributes
                     example:
                         - email
@@ -1544,7 +1567,7 @@ components:
                 x-did:
                     type: string
                     description: did for the Configuration
-                    example: Magnam quidem veniam asperiores.
+                    example: Aperiam consequuntur tempora et.
                 x-group:
                     type: string
                     description: Group.
@@ -1557,7 +1580,7 @@ components:
                 x-namespace:
                     type: string
                     description: Namespace.
-                    example: Facilis delectus quis facilis.
+                    example: Aut provident nihil expedita minus.
                 x-nonce:
                     type: string
                     description: Proof challenge
@@ -1565,7 +1588,7 @@ components:
                 x-origin:
                     type: string
                     description: origin for the configuration.
-                    example: Qui quis in laborum.
+                    example: Harum eligendi.
                 x-signatureType:
                     type: string
                     description: Type of signature
@@ -1579,12 +1602,12 @@ components:
                     description: tenantid
                     example: demotenant
             example:
-                x-did: Aut est aut harum sed eius nisi.
+                x-did: Ratione quia amet perferendis impedit minima.
                 x-group: Group
                 x-groupid: group1
-                x-namespace: Esse ab temporibus.
+                x-namespace: Numquam rerum nobis repudiandae in.
                 x-nonce: 3483492392vvv-fff
-                x-origin: Corporis nobis fugiat aperiam soluta necessitatibus illo.
+                x-origin: Reprehenderit animi quo rem magni ipsa laborum.
                 x-signatureType: ed25519signature2020
                 x-tenantid: demotenant
             required:
@@ -1632,11 +1655,11 @@ components:
                 x-namespace:
                     type: string
                     description: Namespace.
-                    example: Quisquam hic sed.
+                    example: Temporibus error.
             example:
                 x-engine: transit
                 x-group: Group
-                x-namespace: Quas sit.
+                x-namespace: Est aut harum sed eius nisi.
             required:
                 - x-namespace
         DidListResponse:
@@ -1648,20 +1671,24 @@ components:
                         $ref: '#/components/schemas/DidListResponseItem'
                     description: did jwk list of keys
                     example:
-                        - did: Odit ut magnam dicta.
-                          name: Aut omnis aut.
-                        - did: Odit ut magnam dicta.
-                          name: Aut omnis aut.
-                        - did: Odit ut magnam dicta.
-                          name: Aut omnis aut.
+                        - did: Consequatur facilis eius.
+                          name: Ipsa aut non fuga iste necessitatibus iure.
+                        - did: Consequatur facilis eius.
+                          name: Ipsa aut non fuga iste necessitatibus iure.
+                        - did: Consequatur facilis eius.
+                          name: Ipsa aut non fuga iste necessitatibus iure.
+                        - did: Consequatur facilis eius.
+                          name: Ipsa aut non fuga iste necessitatibus iure.
             example:
                 list:
-                    - did: Odit ut magnam dicta.
-                      name: Aut omnis aut.
-                    - did: Odit ut magnam dicta.
-                      name: Aut omnis aut.
-                    - did: Odit ut magnam dicta.
-                      name: Aut omnis aut.
+                    - did: Consequatur facilis eius.
+                      name: Ipsa aut non fuga iste necessitatibus iure.
+                    - did: Consequatur facilis eius.
+                      name: Ipsa aut non fuga iste necessitatibus iure.
+                    - did: Consequatur facilis eius.
+                      name: Ipsa aut non fuga iste necessitatibus iure.
+                    - did: Consequatur facilis eius.
+                      name: Ipsa aut non fuga iste necessitatibus iure.
             required:
                 - list
         DidListResponseItem:
@@ -1670,14 +1697,14 @@ components:
                 did:
                     type: string
                     description: DID JWK of key
-                    example: Fugiat et.
+                    example: Expedita blanditiis dolores.
                 name:
                     type: string
                     description: name of the key.
-                    example: Exercitationem esse praesentium nemo occaecati.
+                    example: Corporis nobis fugiat aperiam soluta necessitatibus illo.
             example:
-                did: Et consequatur expedita magni itaque cum.
-                name: Saepe tenetur eveniet.
+                did: Architecto quos.
+                name: Saepe sit sed quas beatae.
             required:
                 - name
                 - did
@@ -1703,12 +1730,12 @@ components:
                     type: string
                     description: Namespace.
                     default: transit
-                    example: Omnis voluptatem illo dicta neque in.
+                    example: Illo autem pariatur tempore aut.
             example:
                 x-did: exampl:com
                 x-engine: transit
                 x-group: Group
-                x-namespace: Facere occaecati nulla perspiciatis dolores molestiae quos.
+                x-namespace: Aut et et autem.
         DidResponse:
             type: object
             properties:
@@ -1716,7 +1743,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Eligendi nisi voluptatibus voluptatum voluptas vel.
+                        example: Rerum inventore voluptates sed voluptatum saepe.
                     description: Assertion methods authorized for assertion purposes.
                     example:
                         - did:web:example.com#key1
@@ -1724,7 +1751,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Sapiente consequatur ut architecto qui quis.
+                        example: Ut necessitatibus magnam architecto cupiditate.
                     description: Authentication methods authorized for authentication purposes.
                     example:
                         - did:web:example.com#key1
@@ -1732,40 +1759,39 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Sit eum veritatis.
+                        example: Aut minima consequuntur voluptatem ea molestias doloribus.
                     description: JSON-LD @context
                     example:
                         - https://www.w3.org/ns/did/v1
                 controller:
                     type: string
                     description: controler of the document
-                    example: Dolorem quos et eius ullam.
+                    example: Ad earum.
                 id:
                     type: string
                     description: did of the document
-                    example: Illo magnam et occaecati.
+                    example: Exercitationem fugiat doloremque dicta.
                 service:
                     type: array
                     items:
                         $ref: '#/components/schemas/ServiceEndpoint'
                     description: serviceendpoints
                     example:
-                        - id: Minus ut.
-                          serviceEndpoint: Iure maxime quasi exercitationem.
-                          type: Eveniet dolor minima nemo modi placeat.
-                        - id: Minus ut.
-                          serviceEndpoint: Iure maxime quasi exercitationem.
-                          type: Eveniet dolor minima nemo modi placeat.
+                        - id: Placeat odit iure.
+                          serviceEndpoint: Omnis aut qui odit ut.
+                          type: Quasi exercitationem provident illum nesciunt similique veniam.
+                        - id: Placeat odit iure.
+                          serviceEndpoint: Omnis aut qui odit ut.
+                          type: Quasi exercitationem provident illum nesciunt similique veniam.
+                        - id: Placeat odit iure.
+                          serviceEndpoint: Omnis aut qui odit ut.
+                          type: Quasi exercitationem provident illum nesciunt similique veniam.
                 verificationMethod:
                     type: array
                     items:
                         $ref: '#/components/schemas/DIDVerificationMethod'
                     description: methods of the document
                     example:
-                        - controller: did:web:example.com
-                          id: key1
-                          publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
-                          type: JsonWebKey2020
                         - controller: did:web:example.com
                           id: key1
                           publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -1785,22 +1811,20 @@ components:
                     - did:web:example.com#key1
                 context:
                     - https://www.w3.org/ns/did/v1
-                controller: Aut odit nam nesciunt accusantium facilis.
-                id: Rerum est aut a aut asperiores sequi.
+                controller: Eum explicabo.
+                id: Ea asperiores et doloribus voluptas delectus voluptatem.
                 service:
-                    - id: Minus ut.
-                      serviceEndpoint: Iure maxime quasi exercitationem.
-                      type: Eveniet dolor minima nemo modi placeat.
-                    - id: Minus ut.
-                      serviceEndpoint: Iure maxime quasi exercitationem.
-                      type: Eveniet dolor minima nemo modi placeat.
-                    - id: Minus ut.
-                      serviceEndpoint: Iure maxime quasi exercitationem.
-                      type: Eveniet dolor minima nemo modi placeat.
-                    - id: Minus ut.
-                      serviceEndpoint: Iure maxime quasi exercitationem.
-                      type: Eveniet dolor minima nemo modi placeat.
+                    - id: Placeat odit iure.
+                      serviceEndpoint: Omnis aut qui odit ut.
+                      type: Quasi exercitationem provident illum nesciunt similique veniam.
+                    - id: Placeat odit iure.
+                      serviceEndpoint: Omnis aut qui odit ut.
+                      type: Quasi exercitationem provident illum nesciunt similique veniam.
                 verificationMethod:
+                    - controller: did:web:example.com
+                      id: key1
+                      publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
+                      type: JsonWebKey2020
                     - controller: did:web:example.com
                       id: key1
                       publicKeyJwk: https://openid.net/specs/draft-jones-json-web-key-03.html#ExampleJWK
@@ -1822,19 +1846,19 @@ components:
                 service:
                     type: string
                     description: Service name.
-                    example: Id voluptatem consectetur dolorem et saepe.
+                    example: Fugiat et.
                 status:
                     type: string
                     description: Status message.
-                    example: Sint qui repudiandae laudantium.
+                    example: Saepe tenetur eveniet.
                 version:
                     type: string
                     description: Service runtime version.
-                    example: Assumenda consectetur officia.
+                    example: Et consequatur expedita magni itaque cum.
             example:
-                service: Odit sequi commodi odit unde consequatur.
-                status: Voluptatem cumque cum id provident.
-                version: Quia ratione qui.
+                service: Tempora dicta quibusdam aut voluptate ea placeat.
+                status: Minus praesentium doloribus qui incidunt impedit.
+                version: Nostrum ratione aut.
             required:
                 - service
                 - status
@@ -1898,15 +1922,15 @@ components:
                 x-group:
                     type: string
                     description: Group.
-                    example: Expedita et.
+                    example: Veritatis eum illo magnam.
                 x-namespace:
                     type: string
                     description: Namespace.
-                    example: Aut minus omnis quidem.
+                    example: Beatae labore error qui sit.
             example:
                 x-engine: transit
-                x-group: Illo molestias nihil ex.
-                x-namespace: Tenetur quia qui.
+                x-group: Et eius ullam tempore porro asperiores eligendi.
+                x-namespace: Occaecati corporis dolorem.
             required:
                 - x-namespace
         JwksResponse:
@@ -1915,17 +1939,17 @@ components:
                 keys:
                     type: array
                     items:
-                        example: Pariatur dicta.
+                        example: Voluptatibus voluptatum voluptas vel corrupti sapiente.
                     description: List of jwk
                     example:
-                        - Magnam aut quod similique assumenda nam quo.
-                        - Neque dolorum praesentium voluptatum suscipit tempore quia.
-                        - Aliquid itaque quaerat.
+                        - Architecto qui quis nobis rerum est.
+                        - A aut asperiores sequi velit aut odit.
+                        - Nesciunt accusantium facilis ut est.
+                        - Facilis delectus quis facilis.
             example:
                 keys:
-                    - Recusandae aut autem nesciunt eaque ut omnis.
-                    - Repudiandae voluptatem possimus nisi dolorum.
-                    - Nulla amet.
+                    - Quidem veniam asperiores consectetur.
+                    - Quis in laborum laudantium esse.
             required:
                 - keys
         NamespaceKeysRequest:
@@ -1956,7 +1980,7 @@ components:
                     type: array
                     items:
                         type: string
-                        example: Mollitia in iusto placeat fuga.
+                        example: Omnis est adipisci eum.
                     description: Disclosed Attributes
                     example:
                         - email
@@ -1976,7 +2000,7 @@ components:
                 issuer:
                     type: string
                     description: Issuer DID used to specify proof verification info.
-                    example: Sunt dolorum.
+                    example: Est sint sint est dolor culpa.
                 key:
                     type: string
                     description: Key to use for the proof signature.
@@ -1991,7 +2015,7 @@ components:
                     example: 3483492392vvv-fff
                 presentation:
                     description: Verifiable Presentation in JSON format.
-                    example: Asperiores sapiente velit dolor id.
+                    example: Voluptatem explicabo commodi ipsum sit veniam.
                 signatureType:
                     type: string
                     description: Type of signature.For sd-jwt is it automatically selected.
@@ -2007,11 +2031,11 @@ components:
                     - email
                 format: ldp_vc or dc+sd-jwt
                 group: Group
-                issuer: Non consequatur sunt.
+                issuer: Nihil non sapiente beatae nobis velit cumque.
                 key: key1
                 namespace: transit
                 nonce: 3483492392vvv-fff
-                presentation: Ut neque quia.
+                presentation: Et nobis et enim.
                 signatureType: ed25519signature2020
             required:
                 - namespace
@@ -2023,19 +2047,19 @@ components:
                 id:
                     type: string
                     description: did of the document
-                    example: Quibusdam aut.
+                    example: Libero recusandae vel ipsum consequatur vel.
                 serviceEndpoint:
                     type: string
                     description: Endpoint URL
-                    example: Impedit nihil.
+                    example: Unde magni quis.
                 type:
                     type: string
                     description: type of endpoint
-                    example: Ea placeat velit minus praesentium doloribus qui.
+                    example: Temporibus nobis.
             example:
-                id: Ratione aut delectus illo autem.
-                serviceEndpoint: Et et autem commodi beatae labore error.
-                type: Tempore aut sed.
+                id: Corrupti fugiat.
+                serviceEndpoint: Dicta harum amet.
+                type: Qui sit numquam a eos molestiae totam.
             required:
                 - id
                 - type
@@ -2046,7 +2070,7 @@ components:
                 data:
                     type: string
                     description: Data that must be signed, encoded as base64 string.
-                    example: Quas magnam dolorem quia.
+                    example: Ut omnis.
                 group:
                     type: string
                     description: Group identifies a group of keys within a namespace.
@@ -2055,16 +2079,16 @@ components:
                 key:
                     type: string
                     description: Key to be used for signing.
-                    example: Sint mollitia.
+                    example: Quaerat officia magni recusandae aut autem nesciunt.
                 namespace:
                     type: string
                     description: Key namespace to be used for signing.
-                    example: Voluptatem neque aut repudiandae praesentium eligendi repellat.
+                    example: Tempore quia voluptatem aliquid.
             example:
-                data: Facilis numquam adipisci et laudantium.
+                data: Quisquam hic sed.
                 group: Group
-                key: Animi non quidem eum veniam.
-                namespace: Reiciendis sunt accusamus hic.
+                key: Nulla amet.
+                namespace: Repudiandae voluptatem possimus nisi dolorum.
             required:
                 - namespace
                 - key
@@ -2076,9 +2100,9 @@ components:
                 signature:
                     type: string
                     description: Signature encoded as base64 string.
-                    example: Autem inventore exercitationem provident.
+                    example: Quas sit.
             example:
-                signature: Quidem veritatis.
+                signature: Exercitationem esse praesentium nemo occaecati.
             required:
                 - signature
         VerificationMethodRequest:
@@ -2184,65 +2208,53 @@ components:
                     type: string
                     description: Verifiable Credential in JSON format.
                     example:
-                        - 68
-                        - 111
-                        - 108
-                        - 111
-                        - 114
+                        - 65
+                        - 117
+                        - 116
                         - 101
                         - 109
-                        - 113
-                        - 117
-                        - 101
                         - 32
-                        - 111
-                        - 102
-                        - 102
                         - 105
-                        - 99
-                        - 105
-                        - 97
-                        - 32
+                        - 110
                         - 118
-                        - 111
-                        - 108
-                        - 117
-                        - 112
-                        - 116
-                        - 97
-                        - 116
                         - 101
-                        - 109
-                        - 32
-                        - 97
-                        - 117
-                        - 116
-                        - 32
-                        - 100
-                        - 101
-                        - 115
-                        - 101
-                        - 114
-                        - 117
                         - 110
                         - 116
+                        - 111
+                        - 114
+                        - 101
                         - 32
-                        - 113
-                        - 117
+                        - 101
+                        - 120
+                        - 101
+                        - 114
+                        - 99
                         - 105
-                        - 98
-                        - 117
-                        - 115
-                        - 100
+                        - 116
                         - 97
+                        - 116
+                        - 105
+                        - 111
+                        - 110
+                        - 101
                         - 109
+                        - 32
+                        - 112
+                        - 114
+                        - 111
+                        - 118
+                        - 105
+                        - 100
+                        - 101
+                        - 110
+                        - 116
                         - 46
                     format: binary
                 disclosureFrame:
                     type: array
                     items:
                         type: string
-                        example: Quia illum est velit quam.
+                        example: Sint qui repudiandae laudantium.
                     description: Disclosed Attributes
                     example:
                         - email
@@ -2250,14 +2262,15 @@ components:
                     type: string
                     description: format
                     default: ldp_vc
-                    example: ldp_vc or dc+sd-jwt
+                    example: ldp_vc or dc+sd-jwt or statuslist+jwt
                     enum:
                         - ldp_vc
                         - dc+sd-jwt
+                        - statuslist+jwt
                 x-group:
                     type: string
                     description: Group for status check
-                    example: Repudiandae deleniti ea consequatur voluptatem minima pariatur.
+                    example: Id voluptatem consectetur dolorem et saepe.
                 x-groupid:
                     type: string
                     description: Group
@@ -2265,7 +2278,7 @@ components:
                 x-namespace:
                     type: string
                     description: Namespace for status check
-                    example: Qui voluptatum et.
+                    example: Quidem veritatis.
                 x-tenantid:
                     type: string
                     description: tenantid
@@ -2273,67 +2286,41 @@ components:
             example:
                 credential:
                     - 65
-                    - 110
-                    - 105
+                    - 115
+                    - 115
+                    - 117
                     - 109
-                    - 105
-                    - 32
+                    - 101
+                    - 110
                     - 100
-                    - 117
+                    - 97
+                    - 32
                     - 99
-                    - 105
-                    - 109
-                    - 117
-                    - 115
-                    - 32
-                    - 112
                     - 111
-                    - 114
-                    - 114
-                    - 111
-                    - 32
-                    - 113
-                    - 117
-                    - 105
-                    - 32
                     - 110
+                    - 115
                     - 101
                     - 99
+                    - 116
                     - 101
-                    - 115
-                    - 115
-                    - 105
                     - 116
-                    - 97
-                    - 116
-                    - 105
-                    - 98
                     - 117
-                    - 115
+                    - 114
                     - 32
-                    - 118
                     - 111
-                    - 108
-                    - 117
-                    - 112
-                    - 116
+                    - 102
+                    - 102
+                    - 105
+                    - 99
+                    - 105
                     - 97
-                    - 116
-                    - 117
-                    - 109
-                    - 32
-                    - 110
-                    - 101
-                    - 113
-                    - 117
-                    - 101
                     - 46
                 disclosureFrame:
                     - email
-                x-format: ldp_vc or dc+sd-jwt
-                x-group: Ut sed sed architecto voluptate.
+                x-format: ldp_vc or dc+sd-jwt or statuslist+jwt
+                x-group: Voluptatem cumque cum id provident.
                 x-groupid: group1
-                x-namespace: Numquam ipsum sed et quia consequatur.
+                x-namespace: Odit sequi commodi odit unde consequatur.
                 x-tenantid: demotenant
             required:
                 - credential
@@ -2344,34 +2331,40 @@ components:
                     type: string
                     description: Verifiable Credential in JSON format.
                     example:
-                        - 72
-                        - 97
-                        - 114
-                        - 117
+                        - 65
+                        - 110
+                        - 105
                         - 109
+                        - 105
                         - 32
                         - 101
-                        - 108
-                        - 105
-                        - 103
+                        - 120
                         - 101
-                        - 110
-                        - 100
+                        - 114
+                        - 99
                         - 105
+                        - 116
+                        - 97
+                        - 116
+                        - 105
+                        - 111
+                        - 110
+                        - 101
+                        - 109
                         - 46
                     format: binary
                 disclosureFrame:
                     type: array
                     items:
                         type: string
-                        example: Reprehenderit animi quo rem magni ipsa laborum.
+                        example: Totam nam consequatur ea nobis est.
                     description: Disclosed Attributes
                     example:
                         - email
                 x-group:
                     type: string
                     description: Group for status check
-                    example: Ratione quia amet perferendis impedit minima.
+                    example: Qui ut aut facilis sed quaerat doloremque.
                 x-groupid:
                     type: string
                     description: Group
@@ -2379,57 +2372,61 @@ components:
                 x-namespace:
                     type: string
                     description: Namespace for status check
-                    example: Numquam rerum nobis repudiandae in.
+                    example: Nihil quidem in debitis consequatur.
                 x-tenantid:
                     type: string
                     description: tenantid
                     example: demotenant
             example:
                 credential:
-                    - 80
-                    - 114
-                    - 111
-                    - 118
-                    - 105
-                    - 100
+                    - 68
+                    - 101
+                    - 108
                     - 101
                     - 110
+                    - 105
                     - 116
+                    - 105
                     - 32
-                    - 113
-                    - 117
-                    - 111
-                    - 32
-                    - 113
-                    - 117
-                    - 111
-                    - 32
-                    - 118
-                    - 111
-                    - 108
-                    - 117
-                    - 112
-                    - 116
-                    - 97
-                    - 116
+                    - 100
                     - 101
+                    - 98
+                    - 105
+                    - 116
+                    - 105
                     - 115
                     - 32
-                    - 112
-                    - 114
-                    - 111
-                    - 118
-                    - 105
-                    - 100
-                    - 101
+                    - 115
+                    - 117
                     - 110
                     - 116
+                    - 32
+                    - 115
+                    - 117
+                    - 110
+                    - 116
+                    - 32
+                    - 97
+                    - 116
+                    - 32
+                    - 97
+                    - 117
+                    - 116
+                    - 32
+                    - 97
+                    - 100
+                    - 105
+                    - 112
+                    - 105
+                    - 115
+                    - 99
+                    - 105
                     - 46
                 disclosureFrame:
                     - email
-                x-group: Aperiam velit doloremque.
+                x-group: Dolores voluptas itaque omnis.
                 x-groupid: group1
-                x-namespace: Voluptatem aut accusamus.
+                x-namespace: Quam quae.
                 x-tenantid: demotenant
             required:
                 - credential
@@ -2439,52 +2436,39 @@ components:
                 aud:
                     type: string
                     description: expected audience
-                    example: Ipsum sit.
+                    example: Facere occaecati nulla perspiciatis dolores molestiae quos.
                 disclosureFrame:
                     type: array
                     items:
                         type: string
-                        example: Sint est dolor culpa ut voluptatem explicabo.
+                        example: Omnis voluptatem illo dicta neque in.
                     description: Disclosed Attributes
                     example:
                         - email
                 nonce:
                     type: string
                     description: expected nonce
-                    example: Officia omnis est.
+                    example: Aut minus omnis quidem.
                 presentation:
                     type: string
                     description: Verifiable Presentation in JSON or sdjwt format.
                     example:
-                        - 86
-                        - 111
-                        - 108
+                        - 81
                         - 117
-                        - 112
-                        - 116
+                        - 105
                         - 97
-                        - 115
                         - 32
-                        - 115
+                        - 114
                         - 97
-                        - 112
+                        - 116
                         - 105
-                        - 101
+                        - 111
                         - 110
-                        - 116
                         - 101
                         - 32
-                        - 110
+                        - 113
+                        - 117
                         - 105
-                        - 115
-                        - 105
-                        - 32
-                        - 101
-                        - 116
-                        - 32
-                        - 101
-                        - 115
-                        - 116
                         - 46
                     format: binary
                 x-format:
@@ -2496,38 +2480,22 @@ components:
                         - ldp_vc
                         - dc+sd-jwt
             example:
-                aud: Nobis velit cumque voluptas et nobis.
+                aud: Tenetur quia qui.
                 disclosureFrame:
                     - email
-                nonce: Enim aperiam similique.
+                nonce: Illo molestias nihil ex.
                 presentation:
                     - 69
-                    - 117
-                    - 109
-                    - 32
-                    - 102
-                    - 117
-                    - 103
-                    - 97
-                    - 32
-                    - 110
-                    - 105
-                    - 104
-                    - 105
-                    - 108
-                    - 32
-                    - 110
-                    - 111
-                    - 110
-                    - 32
-                    - 115
-                    - 97
+                    - 120
                     - 112
+                    - 101
+                    - 100
                     - 105
-                    - 101
-                    - 110
                     - 116
+                    - 97
+                    - 32
                     - 101
+                    - 116
                     - 46
                 x-format: ldp_vc or dc+sd-jwt
             required:
@@ -2538,62 +2506,90 @@ components:
                 aud:
                     type: string
                     description: expected audience
-                    example: Soluta enim vitae voluptatibus quos in nulla.
+                    example: Rerum sequi.
                 disclosureFrame:
                     type: array
                     items:
                         type: string
-                        example: Incidunt excepturi vel aliquid est esse.
+                        example: Dignissimos amet qui quod minus.
                     description: Disclosed Attributes
                     example:
                         - email
                 nonce:
                     type: string
                     description: expected nonce
-                    example: Voluptas dolor aperiam unde non veritatis.
+                    example: Sit amet libero accusamus ut a ea.
                 presentation:
                     type: string
                     description: Verifiable Presentation in JSON or sdjwt format.
                     example:
-                        - 79
-                        - 109
-                        - 110
-                        - 105
+                        - 65
                         - 115
-                        - 32
-                        - 109
+                        - 112
+                        - 101
+                        - 114
+                        - 105
                         - 111
-                        - 108
+                        - 114
                         - 101
                         - 115
-                        - 116
-                        - 105
+                        - 32
+                        - 115
                         - 97
+                        - 101
+                        - 112
                         - 101
                         - 46
                     format: binary
             example:
-                aud: Impedit maiores earum.
+                aud: Sint nihil cum praesentium.
                 disclosureFrame:
                     - email
-                nonce: Et voluptas.
+                nonce: Expedita quibusdam occaecati.
                 presentation:
-                    - 68
-                    - 111
-                    - 108
-                    - 111
-                    - 114
-                    - 101
-                    - 109
+                    - 81
+                    - 117
+                    - 97
+                    - 115
                     - 32
                     - 101
-                    - 108
-                    - 105
-                    - 103
-                    - 101
-                    - 110
+                    - 116
+                    - 32
                     - 100
                     - 105
+                    - 115
+                    - 116
+                    - 105
+                    - 110
+                    - 99
+                    - 116
+                    - 105
+                    - 111
+                    - 32
+                    - 108
+                    - 97
+                    - 98
+                    - 111
+                    - 114
+                    - 105
+                    - 111
+                    - 115
+                    - 97
+                    - 109
+                    - 32
+                    - 97
+                    - 32
+                    - 110
+                    - 111
+                    - 110
+                    - 32
+                    - 108
+                    - 97
+                    - 98
+                    - 111
+                    - 114
+                    - 117
+                    - 109
                     - 46
             required:
                 - presentation
@@ -2602,14 +2598,14 @@ components:
             properties:
                 disclosedCredential:
                     description: Disclosed Credential
-                    example: Atque nulla voluptatem culpa.
+                    example: Dicta repellat quis magnam aut quod.
                 valid:
                     type: boolean
                     description: Valid specifies if the proof is successfully verified.
-                    example: false
+                    example: true
             example:
-                disclosedCredential: Id nemo quibusdam quia et.
-                valid: true
+                disclosedCredential: Nam quo aut neque dolorum praesentium voluptatum.
+                valid: false
             required:
                 - valid
 tags:

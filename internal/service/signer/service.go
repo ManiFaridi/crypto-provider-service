@@ -831,8 +831,10 @@ func (s *Service) CreateCredential(ctx context.Context, req *signer.CreateCreden
 	}
 
 	subject.CustomFields = credSubject
-	now := time.Now()
-	expiration := now.AddDate(1, 0, 0)
+	now, expiration, validityErr := credentialValidity(req.IssuanceDate, req.ExpirationDate, time.Now())
+	if validityErr != nil {
+		return nil, &pkgErr.Error{Kind: pkgErr.BadRequest, Message: validityErr.Error()}
+	}
 
 	vc := &verifiable.Credential{
 		Context: jsonldContexts,
@@ -1121,11 +1123,15 @@ func (s *Service) verifyLdProof(ctx context.Context, credential []byte, logger *
 func (s *Service) VerifyCredential(ctx context.Context, req *signer.VerifyCredentialRequest) (*signer.VerifyResult, error) {
 	logger := s.logger.With(zap.String("operation", "verifyCredential"))
 
+	if req.XFormat == "statuslist+jwt" {
+		return s.verifyStatusListJWT(ctx, req.Credential)
+	}
+
 	if req.XFormat == "dc+sd-jwt" {
 		if req.DisclosureFrame == nil {
 			return &signer.VerifyResult{Valid: false}, pkgErr.New("no disclosure frame given")
 		}
-		return s.verifySdJwt(req.Credential, req.DisclosureFrame, false, "", "")
+		return s.verifySdJwt(ctx, req.Credential, req.DisclosureFrame, false, "", "")
 	}
 
 	if req.XFormat == "ldp_vc" {
@@ -1151,7 +1157,7 @@ func (s *Service) VerifyPresentation(ctx context.Context, req *signer.VerifyPres
 		if err != nil {
 			return nil, err
 		}
-		return s.verifySdJwt([]byte(sdjwt), req.DisclosureFrame, true, *req.Nonce, *req.Aud)
+		return s.verifySdJwt(ctx, []byte(sdjwt), req.DisclosureFrame, true, *req.Nonce, *req.Aud)
 	}
 
 	// verify presentation
@@ -1504,9 +1510,8 @@ func (s *Service) createSdJwt(vc *verifiable.Credential, tenantid, groupid, name
 	return &r, nil
 }
 
-func (s *Service) verifySdJwt(credential []byte, disclosureFrame []string, verifyKeyBinding bool, nonce, aud string) (*signer.VerifyResult, error) {
+func (s *Service) verifySdJwt(ctx context.Context, credential []byte, disclosureFrame []string, verifyKeyBinding bool, nonce, aud string) (*signer.VerifyResult, error) {
 	para := make(map[string]interface{})
-	println(string(credential))
 	para["disclosureFrame"] = disclosureFrame
 	para["sdjwt"] = string(credential)
 
@@ -1522,42 +1527,48 @@ func (s *Service) verifySdJwt(credential []byte, disclosureFrame []string, verif
 		return nil, err
 	}
 
-	res, err := http.Post(s.sdjwtServiceUrl+"/verify", "application/json", bytes.NewBuffer(b))
-
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, s.sdjwtServiceUrl+"/verify", bytes.NewReader(b))
 	if err != nil {
-		return nil, err
+		return nil, pkgErr.New("SD-JWT verification request could not be created")
 	}
-
-	bodyBytes, err := io.ReadAll(res.Body)
+	req.Header.Set("Content-Type", "application/json")
+	client := &http.Client{Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}}
+	res, err := client.Do(req)
+	if err != nil {
+		return nil, pkgErr.New("SD-JWT verification service unavailable")
+	}
 	defer res.Body.Close()
-
-	if res.StatusCode != 200 {
-		return nil, pkgErr.New(string(bodyBytes))
+	// Error bodies may contain the credential. Never propagate or log them.
+	if res.StatusCode != http.StatusOK {
+		return nil, pkgErr.New("SD-JWT verification service returned an unsuccessful response")
 	}
-
-	if err != nil {
-		return nil, err
+	const maxResponse = 1 << 20
+	bodyBytes, err := io.ReadAll(io.LimitReader(res.Body, maxResponse+1))
+	if err != nil || len(bodyBytes) > maxResponse {
+		return nil, pkgErr.New("SD-JWT verification response could not be read")
 	}
-
-	var result map[string]interface{}
-
-	err = json.Unmarshal(bodyBytes, &result)
-
-	if err != nil {
-		return nil, err
+	var result struct {
+		Result map[string]*bool `json:"result"`
+		Claims interface{}      `json:"claims"`
 	}
-
+	if err := json.Unmarshal(bodyBytes, &result); err != nil || len(result.Result) == 0 || result.Result["isValid"] == nil {
+		return nil, pkgErr.New("Invalid SD-JWT verification response")
+	}
 	valid := true
-
-	for i, b := range result["result"].(map[string]interface{}) {
-		valid = valid && b.(bool)
-
-		if !valid {
-			return &signer.VerifyResult{Valid: false}, pkgErr.New(i + "not valid")
+	for _, verdict := range result.Result {
+		if verdict == nil {
+			return nil, pkgErr.New("Invalid SD-JWT verification response")
 		}
+		valid = valid && *verdict
 	}
-
-	return &signer.VerifyResult{Valid: valid, DisclosedCredential: result["claims"]}, nil
+	// A negative verdict is a successful verification operation, not a server error.
+	// Claims from a rejected credential are never returned as verified data.
+	if !valid {
+		return &signer.VerifyResult{Valid: false}, nil
+	}
+	return &signer.VerifyResult{Valid: true, DisclosedCredential: result.Claims}, nil
 }
 
 func (s *Service) parseCredential(vc []byte, proofCheck bool) (*verifiable.Credential, error) {

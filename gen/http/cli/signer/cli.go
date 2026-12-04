@@ -519,7 +519,7 @@ func signerCredentialProofUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer credential-proof --body '{\n      \"credential\": {\n         \"@context\": [\n            \"https://www.w3.org/2018/credentials/v1\",\n            \"https://w3id.org/security/suites/jws-2020/v1\",\n            \"https://schema.org\"\n         ],\n         \"type\": [\n            \"VerifiableCredential\"\n         ],\n         \"issuer\": \"did:web:nginx:policy:policy:example:example:1.0:evaluation\",\n         \"issuanceDate\": \"2010-01-01T19:23:24.651387237Z\",\n         \"credentialSubject\": {\n            \"name\": \"Alice\",\n            \"allow\": true\n         }\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": false,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"x-did\": \"https://test\",\n      \"x-groupid\": \"group1\",\n      \"x-origin\": \"https://test\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer credential-proof --body '{\n      \"credential\": {\n         \"@context\": [\n            \"https://www.w3.org/2018/credentials/v1\",\n            \"https://w3id.org/security/suites/jws-2020/v1\",\n            \"https://schema.org\"\n         ],\n         \"type\": [\n            \"VerifiableCredential\"\n         ],\n         \"issuer\": \"did:web:nginx:policy:policy:example:example:1.0:evaluation\",\n         \"issuanceDate\": \"2010-01-01T19:23:24.651387237Z\",\n         \"credentialSubject\": {\n            \"name\": \"Alice\",\n            \"allow\": true\n         }\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"x-did\": \"https://test\",\n      \"x-groupid\": \"group1\",\n      \"x-origin\": \"https://test\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
 }
 
 func signerPresentationProofUsage() {
@@ -537,7 +537,7 @@ func signerPresentationProofUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer presentation-proof --body '{\n      \"aud\": \"http://...\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"issuer\": \"Sit explicabo possimus ea accusantium.\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"presentation\": \"Ut velit.\",\n      \"signatureType\": \"ed25519signature2020\"\n   }'")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer presentation-proof --body '{\n      \"aud\": \"http://...\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"issuer\": \"Accusamus ex nihil inventore ea qui.\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"presentation\": \"Sapiente error nostrum.\",\n      \"signatureType\": \"ed25519signature2020\"\n   }'")
 }
 
 func signerCreateCredentialUsage() {
@@ -561,7 +561,7 @@ func signerCreateCredentialUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer create-credential --body '{\n      \"context\": [\n         \"https://w3id.org/security/suites/jws-2020/v1\",\n         \"https://schema.org\"\n      ],\n      \"credentialSubject\": {\n         \"hello\": \"world\"\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"issuer\": \"did:web:example.com\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"type\": [\n         \"VerifiableCredential\",\n         \"TestCredential]\"\n      ]\n   }' --x-origin \"https://test\" --x-tenantid \"demotenant\" --x-groupid \"group1\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer create-credential --body '{\n      \"context\": [\n         \"https://w3id.org/security/suites/jws-2020/v1\",\n         \"https://schema.org\"\n      ],\n      \"credentialSubject\": {\n         \"hello\": \"world\"\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"expirationDate\": \"Molestiae eveniet vero est aliquam.\",\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"issuanceDate\": \"Velit sit exercitationem et eligendi incidunt.\",\n      \"issuer\": \"did:web:example.com\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"type\": [\n         \"VerifiableCredential\",\n         \"TestCredential]\"\n      ]\n   }' --x-origin \"https://test\" --x-tenantid \"demotenant\" --x-groupid \"group1\"")
 }
 
 func signerCreatePresentationUsage() {
@@ -599,7 +599,7 @@ func signerVerifyCredentialUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-credential --body '{\n      \"credential\": \"QWNjdXNhbXVzIGV4IG5paGlsIGludmVudG9yZSBlYSBxdWku\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Sunt incidunt et repellat cum sit quibusdam.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Sapiente error nostrum.\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-format \"ldp_vc or dc+sd-jwt\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-credential --body '{\n      \"credential\": \"UmVydW0gdmVyaXRhdGlzIGRlbGVjdHVzIHF1aXMgcmVjdXNhbmRhZS4=\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Ducimus eum facere enim accusantium.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Est quos possimus sed sit voluptates nihil.\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-format \"ldp_vc or dc+sd-jwt or statuslist+jwt\"")
 }
 
 func signerVerifyPresentationUsage() {
@@ -619,7 +619,7 @@ func signerVerifyPresentationUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-presentation --body '{\n      \"aud\": \"Molestiae eveniet vero est aliquam.\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"nonce\": \"Totam quam.\",\n      \"presentation\": \"U2l0IGV4ZXJjaXRhdGlvbmVtIGV0IGVsaWdlbmRpIGluY2lkdW50Lg==\"\n   }' --x-format \"ldp_vc or dc+sd-jwt\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-presentation --body '{\n      \"aud\": \"Rerum esse ut error.\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"nonce\": \"Velit repudiandae voluptatem modi rerum.\",\n      \"presentation\": \"RXhwZWRpdGEgcXVvcyBlbGlnZW5kaSBpZC4=\"\n   }' --x-format \"ldp_vc or dc+sd-jwt\"")
 }
 
 func signerSignUsage() {
@@ -637,7 +637,7 @@ func signerSignUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer sign --body '{\n      \"data\": \"Rerum veritatis delectus quis recusandae.\",\n      \"group\": \"Group\",\n      \"key\": \"Ratione earum debitis.\",\n      \"namespace\": \"Hic aut voluptatem.\"\n   }'")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer sign --body '{\n      \"data\": \"Est asperiores velit eum perferendis.\",\n      \"group\": \"Group\",\n      \"key\": \"Ut similique molestias aperiam quia et.\",\n      \"namespace\": \"Non aut inventore necessitatibus unde.\"\n   }'")
 }
 
 func signerDidDocUsage() {
@@ -661,7 +661,7 @@ func signerDidDocUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-doc --x-namespace \"Ducimus eum facere enim accusantium.\" --x-group \"Group\" --x-did \"exampl:com\" --x-engine \"transit\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-doc --x-namespace \"Omnis est aspernatur voluptas in.\" --x-group \"Group\" --x-did \"exampl:com\" --x-engine \"transit\"")
 }
 
 func signerDidListUsage() {
@@ -683,7 +683,7 @@ func signerDidListUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-list --x-namespace \"Inventore necessitatibus unde facilis ut.\" --x-group \"Group\" --x-engine \"transit\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-list --x-namespace \"Hic autem in voluptatem.\" --x-group \"Group\" --x-engine \"transit\"")
 }
 
 func signerDidConfigurationUsage() {
@@ -711,7 +711,7 @@ func signerDidConfigurationUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-configuration --body '{\n      \"x-groupid\": \"group1\",\n      \"x-signatureType\": \"ed25519signature2020\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-namespace \"Velit eum perferendis rerum rerum quaerat.\" --x-group \"Group\" --x-origin \"Dicta omnis.\" --x-did \"Aspernatur voluptas in aut unde.\" --x-nonce \"3483492392vvv-fff\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer did-configuration --body '{\n      \"x-groupid\": \"group1\",\n      \"x-signatureType\": \"ed25519signature2020\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-namespace \"Accusamus ea dolorem tenetur ad.\" --x-group \"Group\" --x-origin \"Odit illo natus illo tenetur ut consequuntur.\" --x-did \"Occaecati doloremque animi quia deserunt quidem et.\" --x-nonce \"3483492392vvv-fff\"")
 }
 
 func signerJwksUsage() {
@@ -733,5 +733,5 @@ func signerJwksUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer jwks --x-namespace \"Enim quaerat consectetur aut illum minus quasi.\" --x-group \"Molestiae assumenda ducimus occaecati.\" --x-engine \"transit\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer jwks --x-namespace \"Quibusdam sunt.\" --x-group \"Tempora dolores aliquid porro iste totam.\" --x-engine \"transit\"")
 }

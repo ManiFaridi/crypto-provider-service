@@ -446,8 +446,8 @@ func DecodeVerifyCredentialRequest(mux goahttp.Muxer, decoder func(*http.Request
 		} else {
 			xFormat = "ldp_vc"
 		}
-		if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt") {
-			err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt"}))
+		if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt" || xFormat == "statuslist+jwt") {
+			err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt", "statuslist+jwt"}))
 		}
 		if err != nil {
 			return payload, err

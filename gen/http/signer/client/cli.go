@@ -165,7 +165,7 @@ func BuildCredentialProofPayload(signerCredentialProofBody string) (*signer.Cred
 	{
 		err = json.Unmarshal([]byte(signerCredentialProofBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"credential\": {\n         \"@context\": [\n            \"https://www.w3.org/2018/credentials/v1\",\n            \"https://w3id.org/security/suites/jws-2020/v1\",\n            \"https://schema.org\"\n         ],\n         \"type\": [\n            \"VerifiableCredential\"\n         ],\n         \"issuer\": \"did:web:nginx:policy:policy:example:example:1.0:evaluation\",\n         \"issuanceDate\": \"2010-01-01T19:23:24.651387237Z\",\n         \"credentialSubject\": {\n            \"name\": \"Alice\",\n            \"allow\": true\n         }\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": false,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"x-did\": \"https://test\",\n      \"x-groupid\": \"group1\",\n      \"x-origin\": \"https://test\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"credential\": {\n         \"@context\": [\n            \"https://www.w3.org/2018/credentials/v1\",\n            \"https://w3id.org/security/suites/jws-2020/v1\",\n            \"https://schema.org\"\n         ],\n         \"type\": [\n            \"VerifiableCredential\"\n         ],\n         \"issuer\": \"did:web:nginx:policy:policy:example:example:1.0:evaluation\",\n         \"issuanceDate\": \"2010-01-01T19:23:24.651387237Z\",\n         \"credentialSubject\": {\n            \"name\": \"Alice\",\n            \"allow\": true\n         }\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"x-did\": \"https://test\",\n      \"x-groupid\": \"group1\",\n      \"x-origin\": \"https://test\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
 		}
 		if body.Credential == nil {
 			err = goa.MergeErrors(err, goa.MissingFieldError("credential", "body"))
@@ -244,7 +244,7 @@ func BuildPresentationProofPayload(signerPresentationProofBody string) (*signer.
 	{
 		err = json.Unmarshal([]byte(signerPresentationProofBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"aud\": \"http://...\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"issuer\": \"Sit explicabo possimus ea accusantium.\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"presentation\": \"Ut velit.\",\n      \"signatureType\": \"ed25519signature2020\"\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"aud\": \"http://...\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"issuer\": \"Accusamus ex nihil inventore ea qui.\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"presentation\": \"Sapiente error nostrum.\",\n      \"signatureType\": \"ed25519signature2020\"\n   }'")
 		}
 		if body.Presentation == nil {
 			err = goa.MergeErrors(err, goa.MissingFieldError("presentation", "body"))
@@ -306,7 +306,7 @@ func BuildCreateCredentialPayload(signerCreateCredentialBody string, signerCreat
 	{
 		err = json.Unmarshal([]byte(signerCreateCredentialBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"context\": [\n         \"https://w3id.org/security/suites/jws-2020/v1\",\n         \"https://schema.org\"\n      ],\n      \"credentialSubject\": {\n         \"hello\": \"world\"\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"issuer\": \"did:web:example.com\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"type\": [\n         \"VerifiableCredential\",\n         \"TestCredential]\"\n      ]\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"context\": [\n         \"https://w3id.org/security/suites/jws-2020/v1\",\n         \"https://schema.org\"\n      ],\n      \"credentialSubject\": {\n         \"hello\": \"world\"\n      },\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"expirationDate\": \"Molestiae eveniet vero est aliquam.\",\n      \"format\": \"ldp_vc or dc+sd-jwt\",\n      \"group\": \"Group\",\n      \"holder\": \"urn:3333:ddd\",\n      \"issuanceDate\": \"Velit sit exercitationem et eligendi incidunt.\",\n      \"issuer\": \"did:web:example.com\",\n      \"key\": \"key1\",\n      \"namespace\": \"transit\",\n      \"nonce\": \"3483492392vvv-fff\",\n      \"signatureType\": \"ed25519signature2020\",\n      \"status\": true,\n      \"statuslisttype\": \"urn:3333:ddd\",\n      \"type\": [\n         \"VerifiableCredential\",\n         \"TestCredential]\"\n      ]\n   }'")
 		}
 		if body.CredentialSubject == nil {
 			err = goa.MergeErrors(err, goa.MissingFieldError("credentialSubject", "body"))
@@ -347,6 +347,8 @@ func BuildCreateCredentialPayload(signerCreateCredentialBody string, signerCreat
 		SignatureType:     body.SignatureType,
 		Holder:            body.Holder,
 		Statuslisttype:    body.Statuslisttype,
+		IssuanceDate:      body.IssuanceDate,
+		ExpirationDate:    body.ExpirationDate,
 	}
 	if body.Context != nil {
 		v.Context = make([]string, len(body.Context))
@@ -463,7 +465,7 @@ func BuildVerifyCredentialPayload(signerVerifyCredentialBody string, signerVerif
 	{
 		err = json.Unmarshal([]byte(signerVerifyCredentialBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"credential\": \"QWNjdXNhbXVzIGV4IG5paGlsIGludmVudG9yZSBlYSBxdWku\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Sunt incidunt et repellat cum sit quibusdam.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Sapiente error nostrum.\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"credential\": \"UmVydW0gdmVyaXRhdGlzIGRlbGVjdHVzIHF1aXMgcmVjdXNhbmRhZS4=\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Ducimus eum facere enim accusantium.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Est quos possimus sed sit voluptates nihil.\",\n      \"x-tenantid\": \"demotenant\"\n   }'")
 		}
 		if body.Credential == nil {
 			err = goa.MergeErrors(err, goa.MissingFieldError("credential", "body"))
@@ -476,8 +478,8 @@ func BuildVerifyCredentialPayload(signerVerifyCredentialBody string, signerVerif
 	{
 		if signerVerifyCredentialXFormat != "" {
 			xFormat = signerVerifyCredentialXFormat
-			if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt") {
-				err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt"}))
+			if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt" || xFormat == "statuslist+jwt") {
+				err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt", "statuslist+jwt"}))
 			}
 			if err != nil {
 				return nil, err
@@ -510,7 +512,7 @@ func BuildVerifyPresentationPayload(signerVerifyPresentationBody string, signerV
 	{
 		err = json.Unmarshal([]byte(signerVerifyPresentationBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"aud\": \"Molestiae eveniet vero est aliquam.\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"nonce\": \"Totam quam.\",\n      \"presentation\": \"U2l0IGV4ZXJjaXRhdGlvbmVtIGV0IGVsaWdlbmRpIGluY2lkdW50Lg==\"\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"aud\": \"Rerum esse ut error.\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"nonce\": \"Velit repudiandae voluptatem modi rerum.\",\n      \"presentation\": \"RXhwZWRpdGEgcXVvcyBlbGlnZW5kaSBpZC4=\"\n   }'")
 		}
 		if body.Presentation == nil {
 			err = goa.MergeErrors(err, goa.MissingFieldError("presentation", "body"))
@@ -555,7 +557,7 @@ func BuildSignPayload(signerSignBody string) (*signer.SignRequest, error) {
 	{
 		err = json.Unmarshal([]byte(signerSignBody), &body)
 		if err != nil {
-			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"data\": \"Rerum veritatis delectus quis recusandae.\",\n      \"group\": \"Group\",\n      \"key\": \"Ratione earum debitis.\",\n      \"namespace\": \"Hic aut voluptatem.\"\n   }'")
+			return nil, fmt.Errorf("invalid JSON for body, \nerror: %s, \nexample of valid JSON:\n%s", err, "'{\n      \"data\": \"Est asperiores velit eum perferendis.\",\n      \"group\": \"Group\",\n      \"key\": \"Ut similique molestias aperiam quia et.\",\n      \"namespace\": \"Non aut inventore necessitatibus unde.\"\n   }'")
 		}
 	}
 	v := &signer.SignRequest{
