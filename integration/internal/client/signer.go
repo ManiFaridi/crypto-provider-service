@@ -341,14 +341,14 @@ func (s *Signer) CreateCredentialSdJwtProof(key string, vc []byte) ([]byte, erro
 func (s *Signer) CreateCredentialSdJwtPresentation(key, aud, group, sdjwt, nonce string, disclosureFrame []string) ([]byte, error) {
 
 	payload := map[string]interface{}{
-		"namespace":      "transit",
-		"group":          group,
-		"key":            key,
-		"presentation":   sdjwt,
-		"nonce":          nonce,
-		"aud":            aud,
-		"discloureFrame": disclosureFrame,
-		"format":         "dc+sd-jwt",
+		"namespace":       "transit",
+		"group":           group,
+		"key":             key,
+		"presentation":    sdjwt,
+		"nonce":           nonce,
+		"aud":             aud,
+		"disclosureFrame": disclosureFrame,
+		"format":          "dc+sd-jwt",
 	}
 
 	payloadJSON, err := json.Marshal(payload)

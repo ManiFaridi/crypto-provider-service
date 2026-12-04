@@ -1352,33 +1352,33 @@ func (s *Service) createSdJwt(vc *verifiable.Credential, tenantid, groupid, name
 
 	para := make(map[string]interface{})
 
+	// Aries normalizes parsed credentialSubject objects to a slice. Treat that
+	// representation like a directly constructed subject when reading vct/cnf.
+	var m verifiable.Subject
+	switch subject := vc.Subject.(type) {
+	case verifiable.Subject:
+		m = subject
+	case []verifiable.Subject:
+		if len(subject) == 0 {
+			return nil, pkgErr.New("No valid subject")
+		}
+		m = subject[0]
+	default:
+		return nil, pkgErr.New("No valid subject")
+	}
 	vct, ok := vc.CustomFields["vct"]
-
 	if !ok {
-		sub, ok := vc.Subject.(verifiable.Subject)
-
-		if !ok {
-
-			if len(vc.Types) > 0 {
-				for _, t := range vc.Types {
-					if t != "VerifiableCredential" {
-						vct = t
-					}
-				}
-
-				if vct == "" {
-					return nil, pkgErr.New("No vct given")
-				}
-
-			} else {
-				return nil, pkgErr.New("No vct given")
-			}
-		} else {
-			vct, ok = sub.CustomFields["vct"]
-			if !ok {
-				return nil, pkgErr.New("No vct given")
+		vct, ok = m.CustomFields["vct"]
+	}
+	if !ok {
+		for _, credentialType := range vc.Types {
+			if credentialType != "VerifiableCredential" {
+				vct = credentialType
 			}
 		}
+	}
+	if value, ok := vct.(string); !ok || strings.TrimSpace(value) == "" {
+		return nil, pkgErr.New("No vct given")
 	}
 
 	para["vct"] = vct
@@ -1413,23 +1413,19 @@ func (s *Service) createSdJwt(vc *verifiable.Credential, tenantid, groupid, name
 	holder := para["holder"].(map[string]interface{})
 	holder["cnf"] = make(map[string]interface{})
 
-	m, ok := vc.Subject.(verifiable.Subject)
-
-	if !ok {
-
-		sub, ok := vc.Subject.([]verifiable.Subject)
-
-		if !ok {
-			return nil, pkgErr.New("No valid subject")
-		} else {
-			m = sub[0]
-		}
-	}
-
 	c, ok := m.CustomFields["cnf"]
 	cnf := make(map[string]interface{})
 	if ok {
 		cnf["jwk"] = c
+		// Preserve an existing confirmation claim instead of wrapping cnf.jwk
+		// again. Bare JWK values remain supported for older callers.
+		if confirmation, isMap := c.(map[string]interface{}); isMap {
+			_, hasJWK := confirmation["jwk"]
+			_, hasKID := confirmation["kid"]
+			if hasJWK || hasKID {
+				cnf = confirmation
+			}
+		}
 		holder["cnf"] = cnf
 		delete(m.CustomFields, "cnf")
 	} else {

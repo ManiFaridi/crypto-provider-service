@@ -4,6 +4,7 @@ package integration
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -180,13 +181,12 @@ func TestCreateAndVerifySdJwtPresentation(t *testing.T) {
 			assert.NoError(t, err)
 			aud := "test"
 			nonce := "333"
-			vp, err := signer.CreateCredentialSdJwtPresentation("eckey", aud, "", string(vcWithProof), nonce, []string{})
-			println(string(vp))
+			vp, err := signer.CreateCredentialSdJwtPresentation("eckey", aud, "", string(vcWithProof), nonce, test.disclosureFrame)
 
 			assert.NoError(t, err)
 			assert.NotNil(t, vp)
 
-			err = signer.VerifyPresentationProof(vp, &aud, &nonce, []string{}, "dc+sd-jwt")
+			err = signer.VerifyPresentationProof(vp, &aud, &nonce, test.disclosureFrame, "dc+sd-jwt")
 			assert.NoError(t, err)
 		})
 	}
@@ -477,14 +477,30 @@ func TestCreateCredential(t *testing.T) {
 			require.NoError(t, err)
 
 			vcWithProof, err := signer.CreateCredentialPlain(reqData)
-			println(string(vcWithProof))
 			if test.errtext != "" {
 				require.Error(t, err, fmt.Sprintf("got no error but expected %q", test.errtext))
 				assert.Contains(t, err.Error(), test.errtext)
 				return
 			}
 
+			require.NoError(t, err)
+			require.NotEmpty(t, vcWithProof)
 			if test.req["format"] != "ldp_vc" {
+				// These cases previously returned without checking issuance at all.
+				var compact string
+				require.NoError(t, json.Unmarshal(vcWithProof, &compact))
+				segments := strings.Split(strings.Split(compact, "~")[0], ".")
+				require.Len(t, segments, 3)
+				payload, err := base64.RawURLEncoding.DecodeString(segments[1])
+				require.NoError(t, err)
+				var claims map[string]interface{}
+				require.NoError(t, json.Unmarshal(payload, &claims))
+				assert.Equal(t, "testbla", claims["vct"])
+				assert.Equal(t, "value1", claims["cred1"])
+				assert.Equal(t, "value2", claims["cred2"])
+				if test.req["status"] == true {
+					assert.NotEmpty(t, claims["status"])
+				}
 				return
 			}
 
