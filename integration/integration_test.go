@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"strings"
 	"testing"
@@ -35,21 +34,17 @@ var (
 )
 
 func initTests(t *testing.T) {
+	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(10)*time.Second)
 	defer cancel()
 	var cfg config.Config
-	if err := envconfig.Process("", &cfg); err != nil {
-		log.Fatalf("cannot load configuration: %v", err)
-	}
+	require.NoError(t, envconfig.Process("", &cfg), "load test configuration")
 	var engine types.CryptoProvider
 
 	engine, stop, err := core.CreateCryptoEngine(ctx, cfg.EngineAdress, insecure.NewCredentials())
 
-	if err != nil {
-		log.Fatalf("error connecting crypto engine: %v", err)
-	}
-
-	defer stop()
+	require.NoError(t, err, "connect test crypto engine")
+	t.Cleanup(stop)
 
 	require.NotEmpty(t, cfg, "environment variable SIGNER_ADDR is not set")
 
@@ -216,7 +211,7 @@ func TestCreateCredentialProof(t *testing.T) {
 		{
 			name:   "credential with invalid subject id",
 			vc:     []byte(credentialInvalidSubjectID),
-			errMsg: "invalid subject id: must be URI",
+			errMsg: "invalid subject id format, uri is expected",
 		},
 		{
 			name:   "credential with numerical subject id",
@@ -351,7 +346,7 @@ func TestCreatePresentationProof(t *testing.T) {
 		{
 			name:   "presentation with credential with invalid subject id",
 			vp:     []byte(presentationWithInvalidSubjectID),
-			errMsg: "invalid subject id: must be URI",
+			errMsg: "invalid subject id format, uri is expected",
 		},
 		{
 			name:   "presentation with credential with numerical subject id",

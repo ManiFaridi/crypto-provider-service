@@ -60,7 +60,11 @@ func (s *Signer) CreateCredentialLDPVCProof(key string, vc []byte) ([]byte, erro
 		return nil, err
 	}
 
-	b, err := json.Marshal(jwk)
+	if len(jwk) == 0 {
+		return nil, fmt.Errorf("test key has no public JWK")
+	}
+
+	b, err := json.Marshal(jwk[0])
 
 	if err != nil {
 		return nil, err
@@ -104,6 +108,7 @@ func (s *Signer) CreateCredentialLDPVCProof(key string, vc []byte) ([]byte, erro
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential/proof", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -146,6 +151,7 @@ func (s *Signer) VerifyCredentialLDPVcProof(vc []byte) error {
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential/verify", bytes.NewReader(vc))
 	if err != nil {
@@ -203,6 +209,7 @@ func (s *Signer) VerifyCredentialSdJwtProof(vc []byte, disclosureFrame []string)
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential/verify", bytes.NewReader(vc))
 	if err != nil {
@@ -257,7 +264,11 @@ func (s *Signer) CreateCredentialSdJwtProof(key string, vc []byte) ([]byte, erro
 		return nil, err
 	}
 
-	b, err := json.Marshal(jwk)
+	if len(jwk) == 0 {
+		return nil, fmt.Errorf("test key has no public JWK")
+	}
+
+	b, err := json.Marshal(jwk[0])
 
 	if err != nil {
 		return nil, err
@@ -307,6 +318,7 @@ func (s *Signer) CreateCredentialSdJwtProof(key string, vc []byte) ([]byte, erro
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential/proof", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -367,6 +379,7 @@ func (s *Signer) CreateCredentialSdJwtPresentation(key, aud, group, sdjwt, nonce
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/presentation/proof", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -407,7 +420,11 @@ func (s *Signer) CreatePresentationProof(key string, vp []byte) ([]byte, error) 
 		return nil, err
 	}
 
-	b, err := json.Marshal(jwk)
+	if len(jwk) == 0 {
+		return nil, fmt.Errorf("test key has no public JWK")
+	}
+
+	b, err := json.Marshal(jwk[0])
 
 	if err != nil {
 		return nil, err
@@ -449,6 +466,7 @@ func (s *Signer) CreatePresentationProof(key string, vp []byte) ([]byte, error) 
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/presentation/proof", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -506,6 +524,7 @@ func (s *Signer) VerifyPresentationProof(vp []byte, aud, nonce *string, disclosu
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/presentation/verify", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -582,6 +601,7 @@ func (s *Signer) CreatePresentation(data []byte, issuer, namespace, key, nonce, 
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/presentation", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -626,6 +646,7 @@ func (s *Signer) CreatePresentationPlain(cred []byte) ([]byte, error) {
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/presentation", bytes.NewReader(cred))
 	if err != nil {
@@ -687,6 +708,7 @@ func (s *Signer) CreateCredential(data []byte, issuer, namespace, key, nonce, si
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential", bytes.NewReader(payloadJSON))
 	if err != nil {
@@ -731,7 +753,11 @@ func (s *Signer) CreateCredentialPlain(cred []byte) ([]byte, error) {
 			return nil, err
 		}
 
-		b, err := json.Marshal(jwk)
+		if len(jwk) == 0 {
+			return nil, fmt.Errorf("test key has no public JWK")
+		}
+
+		b, err := json.Marshal(jwk[0])
 
 		if err != nil {
 			return nil, err
@@ -764,6 +790,7 @@ func (s *Signer) CreateCredentialPlain(cred []byte) ([]byte, error) {
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(res)
 	}))
+	defer srv.Close()
 
 	req, err := http.NewRequest(http.MethodPost, srv.URL+"/v1/credential", bytes.NewReader(b2))
 	if err != nil {
