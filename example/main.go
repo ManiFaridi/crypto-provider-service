@@ -34,6 +34,10 @@ func main() {
 	p["nonce"] = "34r5"
 
 	pb, err := json.Marshal(p)
+	if err != nil {
+		println(err.Error())
+		return
+	}
 
 	var req = msg.CreateTokenRequest{
 		Request: common.Request{
@@ -46,8 +50,16 @@ func main() {
 	}
 
 	js, err := json.Marshal(req)
+	if err != nil {
+		println(err.Error())
+		return
+	}
 
 	ev, err := cloudeventprovider.NewEvent("request", "signer.signToken", js)
+	if err != nil {
+		println(err.Error())
+		return
+	}
 
 	reader := bufio.NewReader(os.Stdin)
 

@@ -1002,7 +1002,7 @@ func (s *Service) CreatePresentation(ctx context.Context, req *signer.CreatePres
 		return nil, pkgErr.New(pkgErr.BadRequest, err.Error())
 	}
 
-	if req.Data == nil || len(req.Data) == 0 {
+	if len(req.Data) == 0 {
 		logger.Error("invalid or missing credentials data")
 		return nil, pkgErr.New(pkgErr.BadRequest, "invalid or missing credentials data")
 	}

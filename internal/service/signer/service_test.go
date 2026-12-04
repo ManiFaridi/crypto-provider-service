@@ -1109,54 +1109,6 @@ var validCredential = `{
   "type": "VerifiableCredential"
 }`
 
-//nolint:gosec
-var provenanceCredential = `{
-    "@context": [
-        "https://www.w3.org/2018/credentials/v1",
-        "https://w3id.org/security/suites/jws-2020/v1",
-        "https://schema.org"
-    ],
-    "credentialSubject": {
-        "!disclose:testdata": {
-            "!disclose:hello": "world",
-            "testXY": "1234"
-        },
-        "provenanceProof": {
-            "@context": [
-                "https://www.w3.org/2018/credentials/v1",
-                "https://w3id.org/security/suites/jws-2020/v1",
-                "https://schema.org"
-            ],
-            "credentialSubject": {
-                "!disclose:testdata": {
-                    "!disclose:hello": "world",
-                    "testXY": "1234"
-                }
-            },
-            "issuanceDate": "2024-02-05T19:10:28.871407+01:00",
-            "issuer": "did:jwk:eyJjcnYiOiJQLTI1NiIsImtpZCI6InRlc3QiLCJrdHkiOiJFQyIsIngiOiJaZ1Z3UXdyUC1yTy1OM25mbHZsVUpLZjhlLTJoeWhSZmdSekotTkxlTWFNIiwieSI6IjlVWEl5bE1PX0NaZ0M0aGxHN1hGQVU0b1dYSVkyZkRMT0RSalRqSWZEOGMifQ==",
-            "proof": {
-                "created": "2024-02-05T19:10:28.924861+01:00",
-                "jws": "eyJhbGciOiIiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..MEYCIQDoLgKHlEsl7LyJS-TiRPusTsTNv0LGGYp02wZA-gddKQIhAKbLMGnltpI3AZNwTel0CqPLlAooIwYvSPEJOamB6K6Z",
-                "proofPurpose": "assertionMethod",
-                "type": "JsonWebSignature2020",
-                "verificationMethod": "did:jwk:eyJjcnYiOiJQLTI1NiIsImtpZCI6InRlc3QiLCJrdHkiOiJFQyIsIngiOiJaZ1Z3UXdyUC1yTy1OM25mbHZsVUpLZjhlLTJoeWhSZmdSekotTkxlTWFNIiwieSI6IjlVWEl5bE1PX0NaZ0M0aGxHN1hGQVU0b1dYSVkyZkRMT0RSalRqSWZEOGMifQ==#test"
-            },
-            "type": "VerifiableCredential"
-        }
-    },
-    "issuanceDate": "2024-02-05T19:11:12.32895+01:00",
-    "issuer": "did:jwk:eyJjcnYiOiJQLTI1NiIsImtpZCI6InRlc3QiLCJrdHkiOiJFQyIsIngiOiJaZ1Z3UXdyUC1yTy1OM25mbHZsVUpLZjhlLTJoeWhSZmdSekotTkxlTWFNIiwieSI6IjlVWEl5bE1PX0NaZ0M0aGxHN1hGQVU0b1dYSVkyZkRMT0RSalRqSWZEOGMifQ==",
-    "proof": {
-        "created": "2024-02-05T19:11:12.360685+01:00",
-        "jws": "eyJhbGciOiIiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..MEUCIQD-hn0EXD21p2fFy-5ASL1pLlUAe0C7EtBb_vF75LQmVAIgEzf-lkaZ34BQnN8btS86SQQbsYCZegB2GjugeB0KdhQ",
-        "proofPurpose": "assertionMethod",
-        "type": "JsonWebSignature2020",
-        "verificationMethod": "did:jwk:eyJjcnYiOiJQLTI1NiIsImtpZCI6InRlc3QiLCJrdHkiOiJFQyIsIngiOiJaZ1Z3UXdyUC1yTy1OM25mbHZsVUpLZjhlLTJoeWhSZmdSekotTkxlTWFNIiwieSI6IjlVWEl5bE1PX0NaZ0M0aGxHN1hGQVU0b1dYSVkyZkRMT0RSalRqSWZEOGMifQ==#test"
-    },
-    "type": "VerifiableCredential"
-}`
-
 var credentialWithInvalidSubjectID = `{
   "@context": [
 	"https://www.w3.org/2018/credentials/v1",

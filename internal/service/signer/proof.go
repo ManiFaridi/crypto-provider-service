@@ -47,7 +47,9 @@ func (s *Service) addCredentialProof(ctx context.Context, issuer string, tenantI
 
 	if status != nil && *status {
 		logger.Debug("Append Status")
-		err = s.appendVCStatus(vc, tenantId, groupid, namespace, group, origin, keyname, statuslisttype, vc.Issuer.ID, vc.Expired.Time)
+		if err := s.appendVCStatus(vc, tenantId, groupid, namespace, group, origin, keyname, statuslisttype, vc.Issuer.ID, vc.Expired.Time); err != nil {
+			return nil, err
+		}
 	}
 
 	proofContext, err := s.proofContext(ctx, issuer, namespace, group, key.Identifier.KeyId, nonce, sigType)
