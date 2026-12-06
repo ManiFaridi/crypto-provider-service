@@ -1123,6 +1123,10 @@ func (s *Service) verifyLdProof(ctx context.Context, credential []byte, logger *
 func (s *Service) VerifyCredential(ctx context.Context, req *signer.VerifyCredentialRequest) (*signer.VerifyResult, error) {
 	logger := s.logger.With(zap.String("operation", "verifyCredential"))
 
+	if req.XFormat == "jwt_vc_json" {
+		return s.verifyJWTCredential(ctx, req.Credential)
+	}
+
 	if req.XFormat == "statuslist+jwt" {
 		return s.verifyStatusListJWT(ctx, req.Credential)
 	}

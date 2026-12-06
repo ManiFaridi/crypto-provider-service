@@ -478,8 +478,8 @@ func BuildVerifyCredentialPayload(signerVerifyCredentialBody string, signerVerif
 	{
 		if signerVerifyCredentialXFormat != "" {
 			xFormat = signerVerifyCredentialXFormat
-			if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt" || xFormat == "statuslist+jwt") {
-				err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt", "statuslist+jwt"}))
+			if !(xFormat == "ldp_vc" || xFormat == "dc+sd-jwt" || xFormat == "statuslist+jwt" || xFormat == "jwt_vc_json") {
+				err = goa.MergeErrors(err, goa.InvalidEnumValueError("x-format", xFormat, []any{"ldp_vc", "dc+sd-jwt", "statuslist+jwt", "jwt_vc_json"}))
 			}
 			if err != nil {
 				return nil, err

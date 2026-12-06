@@ -130,6 +130,7 @@ paths:
                     - ldp_vc
                     - dc+sd-jwt
                     - statuslist+jwt
+                    - jwt_vc_json
                 - name: VerifyCredentialRequestBody
                   in: body
                   required: true

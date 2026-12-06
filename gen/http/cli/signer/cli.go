@@ -599,7 +599,7 @@ func signerVerifyCredentialUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-credential --body '{\n      \"credential\": \"UmVydW0gdmVyaXRhdGlzIGRlbGVjdHVzIHF1aXMgcmVjdXNhbmRhZS4=\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Ducimus eum facere enim accusantium.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Est quos possimus sed sit voluptates nihil.\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-format \"ldp_vc or dc+sd-jwt or statuslist+jwt\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "signer verify-credential --body '{\n      \"credential\": \"UmVydW0gdmVyaXRhdGlzIGRlbGVjdHVzIHF1aXMgcmVjdXNhbmRhZS4=\",\n      \"disclosureFrame\": [\n         \"email\"\n      ],\n      \"x-group\": \"Ducimus eum facere enim accusantium.\",\n      \"x-groupid\": \"group1\",\n      \"x-namespace\": \"Est quos possimus sed sit voluptates nihil.\",\n      \"x-tenantid\": \"demotenant\"\n   }' --x-format \"ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json\"")
 }
 
 func signerVerifyPresentationUsage() {

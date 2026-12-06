@@ -181,12 +181,13 @@ paths:
                     type: string
                     description: format
                     default: ldp_vc
-                    example: ldp_vc or dc+sd-jwt or statuslist+jwt
+                    example: ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json
                     enum:
                         - ldp_vc
                         - dc+sd-jwt
                         - statuslist+jwt
-                  example: ldp_vc or dc+sd-jwt or statuslist+jwt
+                        - jwt_vc_json
+                  example: ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json
             requestBody:
                 required: true
                 content:
@@ -2262,11 +2263,12 @@ components:
                     type: string
                     description: format
                     default: ldp_vc
-                    example: ldp_vc or dc+sd-jwt or statuslist+jwt
+                    example: ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json
                     enum:
                         - ldp_vc
                         - dc+sd-jwt
                         - statuslist+jwt
+                        - jwt_vc_json
                 x-group:
                     type: string
                     description: Group for status check
@@ -2317,7 +2319,7 @@ components:
                     - 46
                 disclosureFrame:
                     - email
-                x-format: ldp_vc or dc+sd-jwt or statuslist+jwt
+                x-format: ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json
                 x-group: Voluptatem cumque cum id provident.
                 x-groupid: group1
                 x-namespace: Odit sequi commodi odit unde consequatur.

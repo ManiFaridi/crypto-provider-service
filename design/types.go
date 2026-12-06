@@ -226,9 +226,9 @@ var CreateCredentialRequest = Type("CreateCredentialRequest", func() {
 var VerifyCredentialRequest = Type("VerifyCredentialRequest", func() {
 	Field(1, "credential", Bytes, "Verifiable Credential in JSON format.")
 	Field(2, "x-format", String, "format", func() {
-		Example("ldp_vc or dc+sd-jwt or statuslist+jwt")
+		Example("ldp_vc or dc+sd-jwt or statuslist+jwt or jwt_vc_json")
 		Default("ldp_vc")
-		Enum("ldp_vc", "dc+sd-jwt", "statuslist+jwt")
+		Enum("ldp_vc", "dc+sd-jwt", "statuslist+jwt", "jwt_vc_json")
 	})
 	Field(3, "x-namespace", String, "Namespace for status check")
 	Field(4, "x-group", String, "Group for status check")
